@@ -154,6 +154,7 @@ class JobStorageOperations:
                 """
                 SELECT u.url, u.job_id, u.platform, u.actual_role FROM job_urls u
                 WHERE u.platform = ? AND u.input_role = ? AND u.scraped = 0
+                ORDER BY u.rowid DESC -- newest first: old backlog URLs are mostly expired
                 LIMIT ?
             """,
                 (platform, input_role, limit),
